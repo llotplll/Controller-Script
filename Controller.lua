@@ -37,7 +37,7 @@ local crossY = CLICK_Y - 45
 
 local function makeStar(textSize, strokeTransparency, z)
     local star = Instance.new("TextLabel")
-    star.Size = UDim2.fromOffset(36, 36)
+    star.Size = UDim2.fromOffset(28, 28)
     star.Position = UDim2.fromOffset(crossX - 18, crossY - 18)
     star.BackgroundTransparency = 1
     star.Text = "☆"
@@ -53,11 +53,11 @@ local function makeStar(textSize, strokeTransparency, z)
 end
 
 -- Purple glow
-makeStar(40, 0.65, 1)
-makeStar(38, 0.4, 2)
+makeStar(32, 0.65, 1)
+makeStar(30, 0.4, 2)
 
 -- Main star
-makeStar(34, 0.1, 3)
+makeStar(28, 0.1, 3)
 
 
 
