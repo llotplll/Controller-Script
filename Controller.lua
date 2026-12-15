@@ -48,18 +48,20 @@ star.Parent = gui
 
 -- Spiderweb container
 local web = Instance.new("Frame")
-web.Size = UDim2.new(0, 23, 0, 23)
-web.Position = UDim2.new(0, crossX - 11.5, 0, crossY - 11.5)
+web.Size = UDim2.fromOffset(20, 20)
+web.Position = UDim2.fromOffset(crossX - 10, crossY - 10)
 web.BackgroundTransparency = 1
+web.ClipsDescendants = true
 web.Parent = gui
 
 -- Spiderweb rings
 for i = 1, 3 do
     local ring = Instance.new("Frame")
-    local ringSize = i * 6
+    local ringSize = i * 5
 
-    ring.Size = UDim2.new(0, ringSize, 0, ringSize)
-    ring.Position = UDim2.new(0.5, -ringSize / 2, 0.5, -ringSize / 2)
+    ring.Size = UDim2.fromOffset(ringSize, ringSize)
+    ring.Position = UDim2.new(0.5, 0, 0.5, 0)
+    ring.AnchorPoint = Vector2.new(0.5, 0.5)
     ring.BackgroundTransparency = 1
     ring.Parent = web
 
@@ -76,14 +78,15 @@ end
 -- Spiderweb spokes
 for i = 0, 7 do
     local line = Instance.new("Frame")
-    line.Size = UDim2.new(0, 1, 0, 22)
-    line.Position = UDim2.new(0.5, 0, 0.5, -11)
-    line.AnchorPoint = Vector2.new(0.5, 0.5)
+    line.Size = UDim2.fromOffset(1, 10)
+    line.Position = UDim2.new(0.5, 0, 0.5, 0)
+    line.AnchorPoint = Vector2.new(0.5, 1)
     line.Rotation = i * 45
     line.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
     line.BorderSizePixel = 0
     line.Parent = web
 end
+
 
 -------------------------------------------------
 -- Helpers
