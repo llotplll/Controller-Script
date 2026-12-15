@@ -35,7 +35,7 @@ local crossY = CLICK_Y - 45
 
 -- Star outline
 local star = Instance.new("TextLabel")
-star.Size = UDim2.new(0, 36, 0, 36)
+star.Size = UDim2.new(0, 30, 0, 30)
 star.Position = UDim2.new(0, crossX - 21, 0, crossY - 21)
 star.BackgroundTransparency = 1
 star.Text = "☆"
