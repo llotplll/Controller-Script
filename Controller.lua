@@ -33,59 +33,34 @@ gui.Parent = player:WaitForChild("PlayerGui")
 local crossX = CLICK_X
 local crossY = CLICK_Y - 45
 
--- Star outline
-local star = Instance.new("TextLabel")
-star.Size = UDim2.new(0, 30, 0, 30)
-star.Position = UDim2.new(0, crossX - 21, 0, crossY - 21)
-star.BackgroundTransparency = 1
-star.Text = "☆"
-star.TextColor3 = Color3.fromRGB(255, 0, 0)
-star.TextSize = 40
-star.Font = Enum.Font.GothamBold
-star.TextXAlignment = Enum.TextXAlignment.Center
-star.TextYAlignment = Enum.TextYAlignment.Center
-star.Parent = gui
+-- Purple Neon Star Crosshair
 
--- Spiderweb container
-local web = Instance.new("Frame")
-web.Size = UDim2.fromOffset(20, 20)
-web.Position = UDim2.fromOffset(crossX - 10, crossY - 10)
-web.BackgroundTransparency = 1
-web.ClipsDescendants = true
-web.Parent = gui
-
--- Spiderweb rings
-for i = 1, 3 do
-    local ring = Instance.new("Frame")
-    local ringSize = i * 5
-
-    ring.Size = UDim2.fromOffset(ringSize, ringSize)
-    ring.Position = UDim2.new(0.5, 0, 0.5, 0)
-    ring.AnchorPoint = Vector2.new(0.5, 0.5)
-    ring.BackgroundTransparency = 1
-    ring.Parent = web
-
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(1, 0)
-    corner.Parent = ring
-
-    local stroke = Instance.new("UIStroke")
-    stroke.Color = Color3.fromRGB(255, 0, 0)
-    stroke.Thickness = 1
-    stroke.Parent = ring
+local function makeStar(textSize, strokeTransparency, z)
+    local star = Instance.new("TextLabel")
+    star.Size = UDim2.fromOffset(36, 36)
+    star.Position = UDim2.fromOffset(crossX - 18, crossY - 18)
+    star.BackgroundTransparency = 1
+    star.Text = "☆"
+    star.TextColor3 = Color3.fromRGB(190, 100, 255)
+    star.TextStrokeColor3 = Color3.fromRGB(160, 50, 255)
+    star.TextStrokeTransparency = strokeTransparency
+    star.TextSize = textSize
+    star.Font = Enum.Font.GothamBold
+    star.TextXAlignment = Enum.TextXAlignment.Center
+    star.TextYAlignment = Enum.TextYAlignment.Center
+    star.ZIndex = z
+    star.Parent = gui
 end
 
--- Spiderweb spokes
-for i = 0, 7 do
-    local line = Instance.new("Frame")
-    line.Size = UDim2.fromOffset(1, 10)
-    line.Position = UDim2.new(0.5, 0, 0.5, 0)
-    line.AnchorPoint = Vector2.new(0.5, 1)
-    line.Rotation = i * 45
-    line.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
-    line.BorderSizePixel = 0
-    line.Parent = web
-end
+-- Purple glow
+makeStar(40, 0.65, 1)
+makeStar(38, 0.4, 2)
+
+-- Main star
+makeStar(34, 0.1, 3)
+
+
+
 
 
 -------------------------------------------------
